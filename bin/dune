@@ -1,0 +1,10 @@
+(executable
+ (name Runner)
+ (preprocess
+  (pps ppx_jane))
+ (libraries advent core core_unix))
+
+(env
+ (dev
+  (flags
+   (:standard -warn-error -A))))
