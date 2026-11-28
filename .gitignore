@@ -40,6 +40,7 @@ inputs/
 
 #vscringe
 .vscode/
+*.code-workspace
 
 #misc
 perf.data
