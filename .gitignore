@@ -7,6 +7,7 @@
 *.cmx
 *.cmxs
 *.cmxa
+*.opam
 
 # Files containing detailed information about the compilation (generated
 # by `ocamlc`/`ocamlopt` when invoked using the option `-bin-annot`).
@@ -31,9 +32,6 @@ setup.log
 
 # Dune generated files
 *.install
-
-# Local OPAM switch
-_opam/
 
 # AOC inputs
 inputs/
