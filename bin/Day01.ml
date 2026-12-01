@@ -11,10 +11,12 @@ let () =
   let res =
     match ids with
     | (x, _) :: (y, _) :: (z, _) :: _ -> x * y * z
+    | _ -> failwith "less than 3 elements in list"
   in
   let res2 =
     match ids |> List.rev with
     | (x, _) :: (y, _) :: (z, _) :: _ -> x * y * z
+    | _ -> failwith "less than 3 elements in list"
   in
   Printf.printf "\nPart 1: %i\nPart 2: %i\n" res res2
 ;;
