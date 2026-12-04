@@ -1,5 +1,5 @@
 (executables
- (names Runner Day01 Day02 Day03)
+ (names Runner Day01 Day02 Day03 Day04)
  (preprocess
   (pps ppx_jane))
  (libraries advent core core_unix))
