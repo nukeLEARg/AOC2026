@@ -6,6 +6,13 @@ let read_lines file =
     String.split_lines x)
 ;;
 
+let read_line file =
+  Stdio.In_channel.with_file file ~f:(fun chan ->
+    let x = In_channel.input_all chan in
+    String.split_lines x)
+  |> List.hd_exn
+;;
+
 let read_line_as_one file =
   Stdio.In_channel.with_file file ~f:(fun chan -> In_channel.input_all chan)
 ;;
@@ -296,3 +303,18 @@ module Vec3 = struct
 
   let print t = printf "(%f,%f,%f)" t.x t.y t.z
 end
+
+let rec perms_of_length k lst =
+  if k <= 0
+  then [ [] ]
+  else
+    let open List.Let_syntax in
+    let%bind x = lst in
+    let%map p = perms_of_length (k - 1) lst in
+    x :: p
+;;
+
+let perms_up_to max_len lst =
+  List.range ~stop:`inclusive 0 max_len
+  |> List.concat_map ~f:(fun k -> perms_of_length k lst)
+;;
