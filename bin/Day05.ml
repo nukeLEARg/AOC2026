@@ -31,9 +31,14 @@ let eval_ins (ins : instruction) (v : int) : int =
   | Mul x -> v * x
   | Div x -> v / x
   | Swap (a, b) ->
-    Int.to_string v
-    |> String.substr_replace_all ~pattern:(Int.to_string a) ~with_:(Int.to_string b)
-    |> Int.of_string
+    let rec swap x =
+      if x = 0
+      then 0
+      else (
+        let d = x mod 10 in
+        (if d = a then b else d) + (10 * swap (x / 10)))
+    in
+    if v = 0 && a = 0 then b else swap v
   | Oct ->
     let rec oct x = if x = 0 then 0 else (x mod 8) + (10 * oct (x / 8)) in
     oct v
