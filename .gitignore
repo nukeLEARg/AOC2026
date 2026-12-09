@@ -48,3 +48,4 @@ test.perf
 *.out*
 *.bak
 *_viz*
+*.webm
