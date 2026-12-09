@@ -1,8 +1,22 @@
 (executables
- (names Runner Day01 Day02 Day03 Day04 Day05 Day06)
+ (names
+  Runner
+  Day01
+  Day01_viz
+  Day02
+  Day02_viz
+  Day03
+  Day03_viz
+  Day04
+  Day04_viz
+  Day05
+  Day05_viz
+  Day06
+  Day06_viz
+  Day07)
  (preprocess
   (pps ppx_jane))
- (libraries advent core core_unix))
+ (libraries advent core core_unix zarith))
 
 (env
  (dev

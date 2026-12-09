@@ -2,5 +2,5 @@
  (name advent)
  (preprocess
   (pps ppx_jane))
- (libraries core re sexplib)
+ (libraries core re sexplib zarith)
  (modules Advent))

@@ -47,3 +47,4 @@ test.perf
 *.out
 *.out*
 *.bak
+*_viz*

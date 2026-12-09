@@ -178,6 +178,16 @@ module Pos = struct
     | Sexp.List [ Sexp.Atom x; Sexp.Atom y ] -> Int.of_string x, Int.of_string y
     | _ -> failwith "Invalid position sexp"
   ;;
+
+  let add (x1, y1) (x2, y2) = x1 + x2, y1 + y2
+  let sub (x1, y1) (x2, y2) = x1 - x2, y1 - y2
+  let muli (x1, y1) m = x1 * m, y1 * m
+
+  let midpoint (x1, y1) (x2, y2) =
+    let dx = (x2 - x1) / 2 in
+    let dy = (y2 - y1) / 2 in
+    add (x1, y1) (dx, dy)
+  ;;
 end
 
 module PosComparator = struct
@@ -186,6 +196,13 @@ module PosComparator = struct
 end
 
 module PosSet = Set.Make (PosComparator)
+
+let string_to_pos (str : string) : Pos.t =
+  let split = String.split str ~on:',' in
+  let x = List.hd_exn split |> Int.of_string in
+  let y = List.nth_exn split 1 |> Int.of_string in
+  x, y
+;;
 
 let grid_lim grid = Array.length grid.(0), Array.length grid
 
@@ -317,4 +334,47 @@ let rec perms_of_length k lst =
 let perms_up_to max_len lst =
   List.range ~stop:`inclusive 0 max_len
   |> List.concat_map ~f:(fun k -> perms_of_length k lst)
+;;
+
+let rref ?num_vars (mat : Q.t array array) : unit =
+  let m = Array.length mat in
+  if m = 0
+  then ()
+  else (
+    let total_cols = Array.length mat.(0) in
+    let cols = Option.value num_vars ~default:total_cols in
+    let pivot_row = ref 0 in
+    for col = 0 to cols - 1 do
+      if !pivot_row < m
+      then (
+        let found = ref None in
+        let r = ref !pivot_row in
+        while !r < m && Option.is_none !found do
+          if not (Q.equal mat.(!r).(col) Q.zero) then found := Some !r;
+          incr r
+        done;
+        match !found with
+        | None -> ()
+        | Some pr ->
+          let tmp = mat.(!pivot_row) in
+          mat.(!pivot_row) <- mat.(pr);
+          mat.(pr) <- tmp;
+          let prow = mat.(!pivot_row) in
+          let p = prow.(col) in
+          for j = col to total_cols - 1 do
+            prow.(j) <- Q.div prow.(j) p
+          done;
+          for i = 0 to m - 1 do
+            if i <> !pivot_row
+            then (
+              let factor = mat.(i).(col) in
+              if not (Q.equal factor Q.zero)
+              then (
+                let irow = mat.(i) in
+                for j = col to total_cols - 1 do
+                  irow.(j) <- Q.sub irow.(j) (Q.mul factor prow.(j))
+                done))
+          done;
+          incr pivot_row)
+    done)
 ;;
