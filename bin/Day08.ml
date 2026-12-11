@@ -22,15 +22,11 @@ let gen_pass (seed : string) (t_length : int) : string =
 let backtrack (target_pos : int) (seed : string) : char =
   let seed_len = String.length seed in
   let find_step (pos : int) : int =
-    let dist = pos - seed_len in
     let step =
-      Float.iround_up_exn ((-1.0 +. sqrt (1.0 +. (8.0 *. float_of_int dist))) /. 2.0)
+      Float.iround_up_exn
+        ((-1.0 +. sqrt (1.0 +. (8.0 *. float_of_int (pos - seed_len)))) /. 2.0)
     in
-    if step * (step + 1) / 2 < dist
-    then step + 1
-    else if (step - 1) * step / 2 >= dist
-    then step - 1
-    else step
+    step
   in
   let prev_pos (pos : int) (s : int) : int =
     let offset = pos - (seed_len + ((s - 1) * s / 2) + 1) in
@@ -47,7 +43,7 @@ let () =
   let longstring = gen_pass seed (start + length) in
   let res = String.slice longstring (start - 1) (start + length - 1) in
   let res2 =
-    List.range 0 (length - 1)
+    List.range 0 length
     |> List.map ~f:(fun i -> backtrack (start + 100000000000000 + i) seed)
     |> String.of_list
   in

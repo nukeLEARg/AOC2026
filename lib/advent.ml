@@ -170,6 +170,8 @@ module Pos = struct
     | c -> c
   ;;
 
+  let equal p1 p2 = compare p1 p2 = 0
+
   let sexp_of_t (x, y) =
     Sexp.List [ Sexp.Atom (Int.to_string x); Sexp.Atom (Int.to_string y) ]
   ;;

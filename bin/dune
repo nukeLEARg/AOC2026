@@ -16,7 +16,9 @@
   Day07
   Day07_viz
   Day08
-  Day08_viz)
+  Day08_viz
+  Day09
+  Day09_viz)
  (preprocess
   (pps ppx_jane))
  (libraries advent core core_unix zarith))
