@@ -18,10 +18,13 @@
   Day08
   Day08_viz
   Day09
-  Day09_viz)
+  Day09_viz
+  Day10
+  Day11
+  Day12)
  (preprocess
   (pps ppx_jane))
- (libraries advent core core_unix zarith))
+ (libraries advent core core_unix zarith core_kernel.pairing_heap))
 
 (env
  (dev

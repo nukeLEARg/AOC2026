@@ -199,6 +199,10 @@ end
 
 module PosSet = Set.Make (PosComparator)
 
+module PosList = struct
+  type t = Pos.t list [@@deriving compare, hash, sexp_of, equal]
+end
+
 let string_to_pos (str : string) : Pos.t =
   let split = String.split str ~on:',' in
   let x = List.hd_exn split |> Int.of_string in
